@@ -1,0 +1,5 @@
+<?php
+
+echo "Checkout berhasil";
+
+?>
