@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout Pesanan</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+<div class="checkout-back-wrapper">
+
+    <a href="order.html" class="checkout-back-btn">
+
+        <span class="back-icon">
+            <i class="fa-solid fa-arrow-left"></i>
+        </span>
+
+        <span class="back-text">
+            Kembali ke Keranjang
+        </span>
+
+    </a>
+
+</div>
+
+<section class="checkout-page">
+
+    <div class="checkout-header">
+        <div class="checkout-title-wrap">
+            <div class="checkout-icon">
+                <i class="fa-solid fa-cart-shopping"></i>
+            </div>
+            <h1>Checkout Pesanan</h1>
+        </div>
+        <div class="checkout-line"></div>
+        <p>
+            Lengkapi data pemesanan dan pastikan seluruh informasi sudah benar.
+        </p>
+    </div>
+
+    <div class="checkout-card">
+        <h2>📦 Ringkasan Pesanan</h2>
+        <div id="checkoutSummary"></div>
+    </div>
+
+    <div class="checkout-card customer-card">
+        <h2 class="section-title-modern">
+            <i class="fa-solid fa-user"></i>
+            Data Pemesan
+        </h2>
+
+        <div class="modern-input">
+            <i class="fa-solid fa-user"></i>
+            <input type="text" id="customerName" required>
+            <label>Nama Lengkap</label>
+        </div>
+
+        <div class="modern-input">
+            <i class="fa-brands fa-whatsapp"></i>
+            <input type="tel" id="customerPhone" required>
+            <label>Nomor WhatsApp</label>
+        </div>
+
+        <div class="modern-textarea">
+            <i class="fa-solid fa-note-sticky"></i>
+            <textarea id="customerNote"></textarea>
+            <label>Catatan Tambahan (Opsional)</label>
+        </div>
+    </div>
+
+    <div class="checkout-card">
+        <h2>🚚 Pengiriman</h2>
+        <div class="option-grid">
+            <label class="option-card">
+                <input type="radio" name="delivery" value="Diantar">
+                <i class="fa-solid fa-truck-fast"></i>
+                <h3>Diantar</h3>
+                <p>Langsung ke alamat</p>
+            </label>
+
+            <label class="option-card">
+                <input type="radio" name="delivery" value="Ambil Sendiri">
+                <i class="fa-solid fa-store"></i>
+                <h3>Ambil Sendiri</h3>
+                <p>Datang ke toko</p>
+            </label>
+        </div>
+
+        <br><br>
+
+        <div id="addressGroup" class="modern-textarea">
+            <i class="fa-solid fa-location-dot"></i>
+            <textarea id="customerAddress" placeholder=" "></textarea>
+            <label>Alamat Lengkap</label>
+        </div>
+    </div>
+
+    <div class="checkout-card">
+        <h2>💳 Metode Pembayaran</h2>
+        <p class="section-subtitle">Pilih metode pembayaran yang tersedia</p>
+
+        <div class="payment-grid">
+            <label class="payment-card">
+                <input type="radio" name="payment" value="COD">
+                <div class="payment-icon cod">
+                    <i class="fa-solid fa-money-bill-wave"></i>
+                </div>
+                <div class="payment-info">
+                    <h3>COD</h3>
+                    <p>Bayar saat pesanan diterima</p>
+                </div>
+                <div class="check-circle">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+            </label>
+
+            <label class="payment-card">
+                <input type="radio" name="payment" value="QRIS">
+                <div class="payment-icon qris">
+                    <i class="fa-solid fa-qrcode"></i>
+                </div>
+                <div class="payment-info">
+                    <h3>QRIS</h3>
+                    <p>Transfer digital via QRIS</p>
+                </div>
+                <div class="check-circle">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+            </label>
+
+            <div id="qrisPreview" class="qris-preview">
+                <h3>Scan QRIS</h3>
+                <img id="qrisImage" src="" alt="QRIS">
+                <p>Gunakan aplikasi pembayaran Anda</p>
+            </div>
+
+            <div id="proofBox" class="checkout-card payment-proof-card">
+                <h2 class="section-title-modern">
+                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                    Upload Bukti Pembayaran
+                </h2>
+                <p class="upload-subtitle">Upload screenshot pembayaran QRIS</p>
+
+                <label for="paymentProof" class="upload-area">
+                    <input type="file" id="paymentProof" accept="image/*">
+                    <div class="upload-content">
+                        <div class="upload-icon">
+                            <i class="fa-solid fa-image"></i>
+                        </div>
+                        <h3>Pilih Bukti Pembayaran</h3>
+                        <p>JPG / PNG / JPEG</p>
+                    </div>
+                </label>
+
+                <div id="previewContainer" style="display:none;">
+                    <img id="previewImage" src="" style="width:200px; border-radius:15px; margin-top:20px;">
+                </div>
+            </div> </div> </div> <div id="warningBox" class="warning-box">
+        ⚠ Lengkapi data pemesan, pengiriman dan pembayaran terlebih dahulu.
+    </div>
+
+    <div class="checkout-note">
+        Pastikan semua data dan pembayaran sudah benar sebelum melanjutkan.
+    </div>
+
+    <div class="checkout-card button-card">
+        <button id="whatsappBtn" class="wa-btn" type="button" disabled>
+            <i class="fa-brands fa-whatsapp"></i>
+            <span>Konfirmasi Pesanan via WhatsApp</span>
+        </button>
+    </div>
+
+</section>
+
+<script src="js/config.js"></script>
+<script src="js/checkout.js"></script>
+
+</body>
+</html>
